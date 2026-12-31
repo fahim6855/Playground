@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fahim Afnan — Careful code for websites, automation and data.</title>
+  <meta name="description" content="I'm Fahim Afnan, a web developer who also builds n8n automations and analyzes data with Python. I study Accounting, so I like work where everything adds up." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#111114',
+            muted: '#5A5A66',
+            accent: '#6366F1',
+            periwinkle: '#7476F9',
+            ledger: 'rgba(17, 17, 20, 0.065)',
+            marginLine: 'rgba(244, 63, 94, 0.22)',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            soft: '0 20px 50px -15px rgba(17, 17, 20, 0.08)',
+            glow: '0 14px 36px -8px rgba(99, 102, 241, 0.42)',
+            card: '0 4px 24px -4px rgba(17, 17, 20, 0.05), 0 0 0 1px rgba(17, 17, 20, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --ink: #111114;
+      --accent: #6366F1;
+      --periwinkle: #7476F9;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle editorial graph/ledger background */
+    .bg-ledger-grid {
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 20, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 20, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Soft pastel floating mesh orbs */
+    .mesh-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .mesh-orb-1 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 580px;
+      max-height: 580px;
+      top: -12%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(116, 118, 249, 0.34), rgba(196, 181, 253, 0.14) 70%);
+    }
+    .mesh-orb-2 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 480px;
+      max-height: 480px;
+      bottom: 8%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.28), rgba(199, 210, 254, 0.12) 70%);
+      animation-delay: -6s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, 36px) scale(1.06); }
+      100% { transform: translate(-20px, -18px) scale(0.96); }
+    }
+
+    /* Subtle film grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Glassmorphic Header */
+    .glass-nav {
+      background: rgba(250, 249, 246, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(17, 17, 20, 0.06);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Magnetic Button transition */
+    .magnetic-btn {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.25s ease;
+      will-change: transform;
+    }
+
+    /* Interactive Workbook Card */
+    .workbook-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(17, 17, 20, 0.08);
+      box-shadow:
+        0 30px 70px -20px rgba(17, 17, 20, 0.12),
+        0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      position: relative;
+      overflow: hidden;
+    }
+    .workbook-margin {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 2.25rem;
+      width: 1.5px;
+      background: rgba(244, 63, 94, 0.26);
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      .workbook-margin {
+        left: 3rem;
+      }
+    }
+    .workbook-row {
+      border-bottom: 1px solid rgba(17, 17, 20, 0.075);
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+    .workbook-row:last-child {
+      border-bottom: none;
+    }
+    .workbook-row:hover {
+      background-color: rgba(99, 102, 241, 0.035);
+    }
+    .workbook-row .row-before {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .workbook-row .row-after {
+      opacity: 0.45;
+      transform: translateX(0);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .workbook-row.is-active .row-before,
+    .workbook-row:hover .row-before {
+      text-decoration: line-through;
+      opacity: 0.45;
+    }
+    .workbook-row.is-active .row-after,
+    .workbook-row:hover .row-after {
+      opacity: 1;
+      transform: translateX(4px);
+      color: #4F46E5;
+    }
+    .workbook-row .code-chip {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .workbook-row.is-active .code-chip,
+    .workbook-row:hover .code-chip {
+      background: #111114;
+      color: #FAF9F6;
+      border-color: #111114;
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px -6px rgba(17, 17, 20, 0.3);
+    }
+
+    /* Kinetic Marquee */
+    .marquee-wrapper {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Bento Card with 3D Tilt & Spotlight Border */
+    .bento-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(17, 17, 20, 0.075);
+      border-radius: 1.5rem;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
+      overflow: hidden;
+    }
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(99, 102, 241, 0.48),
+        rgba(116, 118, 249, 0.12) 40%,
+        transparent 70%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .bento-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(116, 118, 249, 0.09),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .bento-card:hover::before,
+    .bento-card:hover::after {
+      opacity: 1;
+    }
+    .bento-card:hover {
+      box-shadow: 0 24px 48px -18px rgba(17, 17, 20, 0.12);
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+
+    /* Animated pulsing dot */
+    .pulse-square {
+      position: relative;
+    }
+    .pulse-square::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 5px;
+      background: rgba(116, 118, 249, 0.35);
+      animation: pulseSquare 2.4s ease-out infinite;
+    }
+    @keyframes pulseSquare {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    /* Shimmer gradient text */
+    .text-accent-gradient {
+      background: linear-gradient(135deg, #4F46E5 0%, #7476F9 48%, #6366F1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink bg-ledger-grid relative selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Ambient Mesh Gradient Orbs & Grain -->
+  <div class="mesh-orb mesh-orb-1" aria-hidden="true"></div>
+  <div class="mesh-orb mesh-orb-2" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Minimal Glass Header -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-50">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-18 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="pulse-square w-3 h-3 rounded-[4px] bg-periwinkle inline-block shadow-sm"></span>
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-ink group-hover:text-accent transition-colors">
+          Fahim Afnan
+        </span>
+      </a>
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a href="#tools" class="hidden sm:inline-block text-sm font-medium text-muted hover:text-ink transition-colors">
+          Tools
+        </a>
+        <a href="#workbook" class="hidden sm:inline-block text-sm font-medium text-muted hover:text-ink transition-colors">
+          Workbook
+        </a>
+        <a
+          href="https://fahimafnan.vercel.app/"
+          target="_blank"
+          rel="noopener"
+          class="magnetic-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-paper text-xs sm:text-sm font-semibold hover:bg-accent hover:shadow-glow"
+        >
+          <span>Visit Main Site</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-28 sm:pt-36">
+
+    <!-- HERO SECTION -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column: Copy & CTAs -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="reveal inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 border border-black/[0.07] shadow-sm backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="font-mono text-[11px] sm:text-xs font-medium text-muted tracking-wide">
+              Accounting Mindset · Tech Enthusiast · Code, Automation &amp; Data
+            </span>
+          </div>
+
+          <h1 class="reveal font-display font-extrabold text-[2.6rem] sm:text-6xl lg:text-[4.15rem] leading-[1.03] tracking-[-0.035em] text-ink" style="transition-delay: 80ms;">
+            Careful code for
+            <span class="text-accent-gradient">websites, automation</span>
+            and data.
+          </h1>
+
+          <p class="reveal text-base sm:text-lg lg:text-[1.15rem] text-muted leading-relaxed max-w-xl" style="transition-delay: 160ms;">
+            I'm Fahim Afnan, a web developer who also builds n8n automations and analyzes data with Python. I study Accounting, so I like work where everything adds up.
+          </p>
+
+          <!-- Hero CTAs -->
+          <div class="reveal flex flex-wrap items-center gap-3.5 pt-2" style="transition-delay: 240ms;">
+            <a
+              href="https://fahimafnan.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              class="magnetic-btn group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-periwinkle text-white font-semibold text-sm sm:text-base shadow-glow hover:bg-accent"
+            >
+              <span>Explore My Work</span>
+              <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
+
+            <a
+              href="https://fahimafnan.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              class="magnetic-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-white text-ink font-semibold text-sm sm:text-base border border-black/10 shadow-sm hover:border-indigo-300 hover:bg-indigo-50/40"
+            >
+              <span>Let's Talk</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Workbook / Page 1 Card -->
+        <div id="workbook" class="lg:col-span-5 reveal scroll-mt-28" style="transition-delay: 220ms;">
+          <div class="workbook-card rounded-3xl">
+            <!-- Vertical accounting margin red line -->
+            <div class="workbook-margin" aria-hidden="true"></div>
+
+            <!-- Card Header -->
+            <div class="relative flex items-center justify-between px-6 pl-12 sm:pl-16 py-4 border-b border-black/[0.08] bg-white/60">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-sm text-ink">Workbook</span>
+                <span class="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 text-accent font-medium">Interactive</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs text-muted">Page &nbsp;1</span>
+                <button
+                  id="runAllBtn"
+                  type="button"
+                  title="Transform all rows"
+                  class="text-[11px] font-mono font-medium px-2.5 py-1 rounded-lg bg-black/[0.04] hover:bg-ink hover:text-white transition-colors"
+                >
+                  Run all ▸
+                </button>
+              </div>
+            </div>
+
+            <!-- Ledger Rows -->
+            <div class="relative divide-y divide-black/[0.06]">
+              <!-- Row 1 -->
+              <div class="workbook-row px-6 pl-12 sm:pl-16 py-5 sm:py-6" data-row="1">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="row-before text-sm sm:text-[15px] text-muted font-medium">Messy spreadsheet</span>
+                  <span class="font-mono text-[10px] text-black/30">01</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <code class="code-chip font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-[#F1F0EC] text-ink border border-black/[0.08]">
+                    pd.read_csv()
+                  </code>
+                  <span class="text-xs text-black/25">→</span>
+                  <span class="row-after font-display font-bold text-sm text-ink">Clean table</span>
+                </div>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="workbook-row px-6 pl-12 sm:pl-16 py-5 sm:py-6" data-row="2">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="row-before text-sm sm:text-[15px] text-muted font-medium">Repeated manual task</span>
+                  <span class="font-mono text-[10px] text-black/30">02</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <code class="code-chip font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-[#F1F0EC] text-ink border border-black/[0.08]">
+                    n8n workflow
+                  </code>
+                  <span class="text-xs text-black/25">→</span>
+                  <span class="row-after font-display font-bold text-sm text-ink">Runs while you sleep</span>
+                </div>
+              </div>
+
+              <!-- Row 3 -->
+              <div class="workbook-row px-6 pl-12 sm:pl-16 py-5 sm:py-6" data-row="3">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="row-before text-sm sm:text-[15px] text-muted font-medium">Static mockup</span>
+                  <span class="font-mono text-[10px] text-black/30">03</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <code class="code-chip font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-[#F1F0EC] text-ink border border-black/[0.08]">
+                    next build
+                  </code>
+                  <span class="text-xs text-black/25">→</span>
+                  <span class="row-after font-display font-bold text-sm text-ink">Fast, live site</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer Balance Line -->
+            <div class="relative flex items-center justify-between px-6 pl-12 sm:pl-16 py-3.5 bg-indigo-50/40 border-t border-black/[0.06]">
+              <span class="font-mono text-[11px] text-muted">Status</span>
+              <span id="workbookStatus" class="font-mono text-[11px] font-semibold text-accent flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                Balanced · Ready to hover or click
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC MARQUEE TICKER -->
+    <section class="py-5 border-y border-black/[0.07] bg-white/50 backdrop-blur-sm relative overflow-hidden">
+      <div class="marquee-wrapper">
+        <div class="marquee-track font-mono text-xs sm:text-sm font-semibold tracking-[0.18em] text-ink/70 uppercase">
+          <div class="flex items-center gap-8 pr-8">
+            <span>Websites</span>
+            <span class="text-accent">•</span>
+            <span>Automation</span>
+            <span class="text-accent">•</span>
+            <span>Data</span>
+            <span class="text-accent">•</span>
+            <span>Accounting Mindset</span>
+            <span class="text-accent">•</span>
+            <span>Everything Adds Up</span>
+            <span class="text-accent">•</span>
+            <span>JavaScript</span>
+            <span class="text-accent">•</span>
+            <span>React.js</span>
+            <span class="text-accent">•</span>
+            <span>Next.js</span>
+            <span class="text-accent">•</span>
+            <span>Python</span>
+            <span class="text-accent">•</span>
+            <span>n8n</span>
+            <span class="text-accent">•</span>
+            <span>Pandas</span>
+            <span class="text-accent">•</span>
+          </div>
+          <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span>Websites</span>
+            <span class="text-accent">•</span>
+            <span>Automation</span>
+            <span class="text-accent">•</span>
+            <span>Data</span>
+            <span class="text-accent">•</span>
+            <span>Accounting Mindset</span>
+            <span class="text-accent">•</span>
+            <span>Everything Adds Up</span>
+            <span class="text-accent">•</span>
+            <span>JavaScript</span>
+            <span class="text-accent">•</span>
+            <span>React.js</span>
+            <span class="text-accent">•</span>
+            <span>Next.js</span>
+            <span class="text-accent">•</span>
+            <span>Python</span>
+            <span class="text-accent">•</span>
+            <span>n8n</span>
+            <span class="text-accent">•</span>
+            <span>Pandas</span>
+            <span class="text-accent">•</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS I WORK WITH — BENTO GRID -->
+    <section id="tools" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 reveal">
+        <div class="space-y-3">
+          <div class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+            Stack &amp; Craft
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] text-ink">
+            Tools I work with
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-muted max-w-sm">
+          A focused set of technologies for building responsive interfaces, reliable automations, and clean analytical pipelines.
+        </p>
+      </div>
+
+      <!-- 3D Tilt Interactive Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+        <!-- 1. JavaScript -->
+        <article class="bento-card reveal p-7 sm:p-8 flex flex-col justify-between min-h-[210px]" style="transition-delay: 40ms;">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#FEF9C3] border border-[#FDE047]/70 flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#854D0E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" fill="#FACC15" fill-opacity="0.35"></rect>
+                <path d="M10 10v5a1.5 1.5 0 0 1-3 0"></path>
+                <path d="M17 11.2c0-.7-.6-1.2-1.5-1.2s-1.5.5-1.5 1.2c0 1.4 3 1.1 3 2.7 0 .8-.7 1.4-1.6 1.4-.9 0-1.6-.5-1.7-1.2"></path>
+              </svg>
+            </div>
+            <span class="font-mono text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/[0.04] text-muted">01</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-ink mb-2">JavaScript</h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              The language behind everything I build for the browser.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. React.js -->
+        <article class="bento-card reveal p-7 sm:p-8 flex flex-col justify-between min-h-[210px]" style="transition-delay: 90ms;">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#E0F2FE] border border-[#7DD3FC]/70 flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#0284C7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="2.2" fill="currentColor"></circle>
+                <ellipse cx="12" cy="12" rx="9" ry="3.8"></ellipse>
+                <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"></ellipse>
+                <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"></ellipse>
+              </svg>
+            </div>
+            <span class="font-mono text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/[0.04] text-muted">02</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-ink mb-2">React.js</h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              Component-based interfaces that stay easy to change.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. Next.js -->
+        <article class="bento-card reveal p-7 sm:p-8 flex flex-col justify-between min-h-[210px]" style="transition-delay: 140ms;">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#F4F4F5] border border-black/10 flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M9 15.5v-7l6.5 8"></path>
+                <path d="M15 8.5v4"></path>
+              </svg>
+            </div>
+            <span class="font-mono text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/[0.04] text-muted">03</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-ink mb-2">Next.js</h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              Fast, search-friendly sites with routing and server rendering built in.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Python -->
+        <article class="bento-card reveal p-7 sm:p-8 flex flex-col justify-between min-h-[210px]" style="transition-delay: 190ms;">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#EEF2FF] border border-[#A5B4FC]/60 flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#4338CA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c-3 0-3 1.3-3 3v2h6v1H7c-2 0-4 1.3-4 4s2 4 4 4h2v-2c0-1.7 1.3-3 3-3h4c1.7 0 3-1.3 3-3V6c0-1.7-1.3-3-3-3h-4z"></path>
+                <circle cx="10.5" cy="5.5" r="0.6" fill="currentColor"></circle>
+                <path d="M12 21c3 0 3-1.3 3-3v-2h-3"></path>
+                <circle cx="13.5" cy="18.5" r="0.6" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <span class="font-mono text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/[0.04] text-muted">04</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-ink mb-2">Python</h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              My go-to for scripting, analysis and gluing tools together.
+            </p>
+          </div>
+        </article>
+
+        <!-- 5. n8n -->
+        <article class="bento-card reveal p-7 sm:p-8 flex flex-col justify-between min-h-[210px]" style="transition-delay: 240ms;">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#FFE4E6] border border-[#FDA4AF]/70 flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#E11D48]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="2.2"></circle>
+                <circle cx="12" cy="7" r="2.2"></circle>
+                <circle cx="12" cy="17" r="2.2"></circle>
+                <circle cx="19" cy="12" r="2.2"></circle>
+                <path d="M7.1 10.9l2.8-2.3"></path>
+                <path d="M7.1 13.1l2.8 2.3"></path>
+                <path d="M14.1 8.6l2.8 2.3"></path>
+                <path d="M14.1 15.4l2.8-2.3"></path>
+              </svg>
+            </div>
+            <span class="font-mono text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/[0.04] text-muted">05</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-ink mb-2">n8n</h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              Visual workflows that connect apps and remove repetitive steps.
+            </p>
+          </div>
+        </article>
+
+        <!-- 6. Pandas -->
+        <article class="bento-card reveal p-7 sm:p-8 flex flex-col justify-between min-h-[210px]" style="transition-delay: 290ms;">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#ECFDF5] border border-[#6EE7B7]/70 flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#059669]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2.5"></rect>
+                <line x1="4" y1="10" x2="20" y2="10"></line>
+                <line x1="10" y1="10" x2="10" y2="20"></line>
+                <line x1="15" y1="10" x2="15" y2="20"></line>
+              </svg>
+            </div>
+            <span class="font-mono text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/[0.04] text-muted">06</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-ink mb-2">Pandas</h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              Cleaning, reshaping and summarizing tabular data.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- BOLD CLOSING CTA SECTION -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32">
+      <div class="reveal relative rounded-[2rem] bg-ink text-paper overflow-hidden p-9 sm:p-14 lg:p-20 shadow-soft">
+        <!-- Subtle decorative indigo glow inside CTA banner -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-periwinkle/35 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="space-y-4 max-w-2xl">
+            <span class="inline-block font-mono text-xs uppercase tracking-[0.18em] text-indigo-300">
+              Main Portfolio
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.08]">
+              Ready to make everything add up?
+            </h2>
+            <p class="text-sm sm:text-base text-white/70 max-w-lg leading-relaxed">
+              Explore full case studies, live automation workflows, data notebooks, and ways to get in touch on my main website.
+            </p>
+          </div>
+
+          <div class="shrink-0">
+            <a
+              href="https://fahimafnan.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              class="magnetic-btn group inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-periwinkle text-white font-display font-bold text-base shadow-glow hover:bg-white hover:text-ink"
+            >
+              <span>Visit Portfolio</span>
+              <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-black/[0.07] bg-white/40 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-[3px] bg-periwinkle inline-block"></span>
+        <span class="font-display font-bold text-sm text-ink">Fahim Afnan</span>
+        <span class="text-xs text-muted">· Websites, Automation &amp; Data</span>
+      </div>
+      <a
+        href="https://fahimafnan.vercel.app/"
+        target="_blank"
+        rel="noopener"
+        class="font-mono text-xs text-muted hover:text-accent transition-colors"
+      >
+        View Live Site →
+      </a>
+    </div>
+  </footer>
+
+  <!-- Vanilla JS for Interactivity -->
+  <script>
+    (function () {
+      // 1. Scroll Reveal with IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+      // 2. Interactive Workbook Ledger Rows
+      const rows = document.querySelectorAll('.workbook-row');
+      const runAllBtn = document.getElementById('runAllBtn');
+      const workbookStatus = document.getElementById('workbookStatus');
+
+      function updateStatus() {
+        const activeCount = document.querySelectorAll('.workbook-row.is-active').length;
+        if (activeCount === rows.length) {
+          workbookStatus.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> All 3 transformed · Everything adds up';
+          runAllBtn.textContent = 'Reset ↺';
+        } else if (activeCount > 0) {
+          workbookStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-accent"></span> ${activeCount}/3 transformed`;
+          runAllBtn.textContent = 'Run all ▸';
+        } else {
+          workbookStatus.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Balanced · Ready to hover or click';
+          runAllBtn.textContent = 'Run all ▸';
+        }
+      }
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          row.classList.toggle('is-active');
+          updateStatus();
+        });
+      });
+
+      if (runAllBtn) {
+        runAllBtn.addEventListener('click', () => {
+          const allActive = document.querySelectorAll('.workbook-row.is-active').length === rows.length;
+          rows.forEach((row, index) => {
+            setTimeout(() => {
+              if (allActive) {
+                row.classList.remove('is-active');
+              } else {
+                row.classList.add('is-active');
+              }
+              updateStatus();
+            }, index * 120);
+          });
+        });
+      }
+
+      // 3. Bento Card 3D Mouse-Tracking Tilt & Spotlight Glow
+      const bentoCards = document.querySelectorAll('.bento-card');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      bentoCards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+
+          if (!prefersReducedMotion && window.innerWidth >= 768) {
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -4.5;
+            const rotateY = ((x - centerX) / centerX) * 4.5;
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+      });
+
+      // 4. Subtle Magnetic Button Effect
+      if (!prefersReducedMotion && window.innerWidth >= 768) {
+        const magneticButtons = document.querySelectorAll('.magnetic-btn');
+        magneticButtons.forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.14}px, ${y * 0.18}px)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate(0, 0)';
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
