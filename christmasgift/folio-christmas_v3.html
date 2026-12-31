@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little present for you 🎁 | Folio</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#a81f2d;--wine:#7c121f;--green:#14533a;--gold:#e8b84a;--cream:#fff7e6;--text:#2a1c18;--muted:#6e5a50;--line:#ecd9b0;--grey:#6b6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--text);line-height:1.5;background:var(--cream);overflow-x:hidden}
+body[data-stage=welcome]{background:radial-gradient(#ffffff26 2px,transparent 3px) 0 0/34px 34px var(--red)}
+body[data-stage=gift]{background:radial-gradient(#e8b84a40 2px,transparent 3px) 0 0/34px 34px var(--green)}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:auto;padding:0 16px 24px;position:relative;z-index:1}
+h1,h2,h3{font-family:"Mountains of Christmas",cursive;line-height:1.15}
+h1{font-size:clamp(2.5rem,11vw,4rem);margin:8px 0 12px}
+h2{font-size:1.9rem;color:var(--red)}
+h3{font-size:1.6rem;color:var(--green)}
+.lights{display:flex;justify-content:space-between;border-top:2px solid #2a1c18;margin:0 -16px 12px;padding:0 8px}
+.lights i{width:10px;height:15px;border-radius:50%;background:var(--gold);margin-top:-1px}
+.lights i:nth-child(3n+2){background:#e8434f}.lights i:nth-child(3n){background:#3fae72}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-20px;font-style:normal;color:#fff;opacity:.75;animation:fall 11s linear infinite}
+body[data-stage=dash] .snow i{color:#c9a75a;opacity:.3}
+@keyframes fall{to{transform:translate(30px,105vh) rotate(360deg)}}
+.stage{text-align:center;color:#fff;padding-top:12px}
+.deco{font-size:2.4rem;letter-spacing:.2em}
+.lead{font-size:1.15rem;max-width:26em;margin:auto}
+.card{background:#fffdf7;color:var(--text);border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 0 #0000001f}
+form{margin-top:24px;border-color:var(--gold)!important}
+label{display:block;font-weight:600;margin-bottom:6px;color:var(--green)}
+input{width:100%;font:inherit;font-size:1.2rem;padding:14px;border:2px dashed #b8904a;border-radius:16px;background:#fff;text-align:center;color:var(--text)}
+input[aria-invalid=true]{border-color:var(--red)}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}
+button{font:600 1.2rem Fredoka,sans-serif;min-height:54px;width:100%;margin-top:14px;border:0;border-radius:99px;background:var(--gold);color:#3a2300;box-shadow:0 5px 0 #9a7120;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #9a7120}
+button:disabled{opacity:.7;cursor:wait}
+button.link{background:none;box-shadow:none;color:inherit;text-decoration:underline;font-size:1rem}
+#status{min-height:1.5em;margin-top:12px;color:var(--green)}
+.error,#status.error{color:var(--red)}
+.gift{position:relative;width:min(270px,74vw);height:270px;margin:28px auto 16px}
+.box,.lid{position:absolute;left:0;right:0;border:3px solid #5c0b16}
+.box{bottom:0;height:175px;background:var(--red);border-radius:0 0 18px 18px;margin:0 12px;box-shadow:0 14px 0 #0003}
+.lid{top:52px;height:52px;background:#c22c3a;border-radius:10px;z-index:2;transition:transform .8s cubic-bezier(.3,1.5,.6,1),opacity .8s}
+.box:after,.lid:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:36px;margin-left:-18px;background:var(--gold)}
+.bow{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:5rem;line-height:.8;z-index:3}
+.tag{position:absolute;z-index:4;left:50%;bottom:34px;width:82%;transform:translateX(-50%) rotate(-3deg);background:var(--cream);color:var(--text);border-radius:12px;padding:8px;border:2px dashed var(--gold);overflow-wrap:anywhere}
+.tag b{display:block;font:700 1.35rem "Mountains of Christmas",cursive}
+.burst{position:absolute;top:110px;left:0;right:0;font-size:2rem;opacity:0;z-index:1;transition:.8s}
+.open .lid{transform:translate(45px,-120px) rotate(24deg);opacity:0}
+.open .burst{opacity:1;transform:translateY(-100px) scale(1.3)}
+.gift:not(.open) .bow{animation:wiggle 2s ease-in-out infinite}
+@keyframes wiggle{80%{rotate:0deg}87%{rotate:-9deg}94%{rotate:9deg}}
+#result{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(24px)}}
+section{margin-top:28px}
+section.card{border-top:12px solid transparent;border-image:none;position:relative;overflow:hidden}
+section.card:before{content:"";position:absolute;top:-12px;left:0;right:0;height:10px;background:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px)}
+.cap{color:var(--muted);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:14px;border-radius:18px}
+.stat span{display:block;color:var(--muted);font-size:.9rem}
+.big{display:block;font-size:1.55rem;font-weight:700;color:var(--green)}
+.chart{display:flex;height:250px;margin:24px 0 32px}
+.axis{display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding-right:6px;font-size:.75rem;margin:-8px 0}
+.plot{flex:1;display:flex;border-bottom:2px solid var(--muted);background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 25%)}
+.group{flex:1;display:flex;justify-content:center;align-items:flex-end;gap:3px;position:relative}
+.col{width:42%;max-width:40px;background:var(--green);border-radius:6px 6px 0 0;position:relative}
+.col+.col{background:var(--gold)}
+.col i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:.72rem;font-weight:600}
+.group small{position:absolute;top:100%;padding-top:4px}
+.key{display:flex;gap:16px}
+.key span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--green)}
+.key span+span:before{background:var(--gold)}
+.up,.big.up{color:#187345}.down,.big.down{color:var(--red)}.same,.big.same{color:var(--grey)}
+.row{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:.95rem}
+.bar{height:10px;background:#f0e4c8;border-radius:9px;overflow:hidden;margin-top:4px}
+.bar div{height:100%;background:var(--green)}
+.final{background:var(--red)!important;color:#fff!important;text-align:center}
+.final h2,.final .big{color:#ffe08a}
+.final .big{font-size:2.8rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+#wrapUp p{margin-top:10px}
+.letter{background:var(--green);color:#fff;border-color:var(--gold)}
+.letter h2{color:#ffe08a}
+.letter p{margin-top:10px}
+footer{font-size:.85rem;padding-top:24px;text-align:center}
+body[data-stage=welcome] footer,body[data-stage=gift] footer{color:#fff}
+@media(min-width:620px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.snow{display:none}}
+.peeks{display:grid;gap:12px;margin-top:16px}
+.peek{display:flex;align-items:center;gap:12px;padding:14px;color:var(--text);text-decoration:none;background:#fffdf7;border:2px solid var(--gold);border-radius:18px;box-shadow:0 5px 0 #9a712066;transition:transform .15s,box-shadow .15s}
+.peek>span:first-child{font-size:1.8rem}
+.peek>span:nth-child(2){flex:1}
+.peek b{display:block;color:var(--red)}
+.peek small{display:block;font-size:.9rem;color:var(--muted)}
+.peek>span:last-child{font-size:1.4rem;font-weight:700;color:var(--green)}
+.peek:hover{transform:translateY(-2px);box-shadow:0 7px 0 #9a712066}
+.peek:active{transform:translateY(4px);box-shadow:0 1px 0 #9a712066}
+section{scroll-margin-top:16px}
+</style>
+</head>
+<body data-stage="welcome">
+<div class="snow" aria-hidden="true"></div>
+<div class="wrap">
+<div class="lights" aria-hidden="true"></div>
+<main>
+<div class="stage" id="welcome">
+<div class="deco" aria-hidden="true">🎄🎅🎄</div>
+<h1>Santa’s a little late this year…</h1>
+<p class="lead">Christmas might be over, but I’ve still got one little present for you. No spoilers!</p>
+<form id="form" class="card" novalidate>
+<label for="roll">Your class roll, please</label>
+<input id="roll" inputmode="numeric" autocomplete="off" placeholder="e.g. 32890">
+<button id="go">Find My Present 🎁</button>
+<div id="status" role="status">Enter your roll to find your present.</div>
+</form>
+<p class="deco" aria-hidden="true" style="margin-top:24px">🎁🔔🍬⭐🎁</p>
+</div>
+
+<div class="stage" id="gift" hidden>
+<h1 id="hey" tabindex="-1"></h1>
+<p class="lead">Looks like Santa found your name!</p>
+<div class="gift" id="box" aria-hidden="true">
+<div class="burst">✨⭐🎄⭐✨</div>
+<div class="lid"><div class="bow">🎀</div></div>
+<div class="box"></div>
+<div class="tag">To:<b id="tagName"></b>From: Fahim</div>
+</div>
+<p class="lead">Your semester surprise is ready. Go on, open it!</p>
+<button id="open">Open Your Gift 🎁</button>
+<button type="button" class="link again">Not you? Go back</button>
+</div>
+
+<div id="result" hidden>
+<div class="card" style="margin-top:8px;text-align:center"><h2>Alright, enough suspense! Let’s turn your midterm performance into a game plan for the finals! 🎄</h2>
+<p style="margin-top:10px">This isn’t just another place to check your results. It’s here to help you understand how you’re doing, where you’ve improved, and where you could use a little extra effort before the semester final. Take a look around — you might discover something useful!</p>
+<p class="cap" style="margin:10px 0 0">Psst: course 1201 isn’t in here. Its marks aren’t publicly available, so I left it out of every calculation.</p></div>
+<nav class="peeks" aria-label="Jump to a section"><a class="peek" href="#sec-compare"><span aria-hidden="true">📊</span><span><b>Midterm Performance Comparison</b><small>See how your performance changed between Midterm 1 and Midterm 2 across all four courses.</small></span><span aria-hidden="true">↓</span></a><a class="peek" href="#sec-courses"><span aria-hidden="true">📈</span><span><b>Your Improvements &amp; Declines</b><small>Find out which courses are moving in the right direction and which ones might need a little more attention.</small></span><span aria-hidden="true">↓</span></a><a class="peek" href="#sec-benchmark"><span aria-hidden="true">🎯</span><span><b>Your Semester Final Benchmark</b><small>Discover a realistic final exam benchmark for each course based on your current midterm performance.</small></span><span aria-hidden="true">↓</span></a><a class="peek" href="#sec-simulator"><span aria-hidden="true">🧮</span><span><b>Plan Your Final Performance</b><small>Try different final exam scores and see how they could affect your overall semester performance. Experiment a little — there’s no pressure!</small></span><span aria-hidden="true">↓</span></a><a class="peek" href="#wrapUp"><span aria-hidden="true">💚</span><span><b>The Bigger Picture</b><small>Get a complete overview of your academic performance, along with a few final takeaways to help you decide what to focus on next.</small></span><span aria-hidden="true">↓</span></a></nav>
+<section><h2 id="name" tabindex="-1"></h2><p class="cap" id="rollOut"></p><div class="grid" id="stats"></div></section>
+
+<section id="sec-compare" class="card"><h2>🔔 Round 1 vs Round 2</h2><p class="cap">Midterm 1 against Midterm 2, as a percentage.</p>
+<div class="key"><span>Midterm 1</span><span>Midterm 2</span></div>
+<div id="compare"></div><div class="grid three" id="counts"></div><p id="explain" style="margin-top:14px"></p></section>
+
+<section id="sec-courses"><h2>🎄 Who’s treating you nicely?</h2><p class="cap">Course by course. Each midterm is out of 15.</p><div class="grid" id="courses" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"></div></section>
+
+<section id="sec-benchmark" class="card final"><h2>⭐ The star on top of your tree</h2><p>Your semester final benchmark</p><div class="big" id="expected"></div><p id="basis"></p>
+<p style="margin-top:12px;font-size:.9rem">If you keep your midterm percentage in the final, this is the mark you would get. Scoring above it is an improvement, about the same is maintaining, and below it is lower performance. It is a benchmark, not a prediction or an official grade.</p></section>
+
+<section class="card"><h2>🎁 Little presents to aim for</h2><p class="cap">(Midterm 1 + Midterm 2) ÷ 30 × 60</p><div id="expChart"></div>
+<table><thead><tr><th>Course</th><th>Midterm %</th><th>Expected / 60</th></tr></thead><tbody id="table"></tbody></table></section>
+
+<section id="sec-simulator" class="card"><h2>🍬 Play Santa with your final</h2><p class="cap">Make a wish: enter all four, each from 0 to 60.</p><div class="grid" id="inputs"></div><div id="sim" role="status" style="margin-top:16px"></div></section>
+<section class="card" id="wrapUp"><h2>🌟 So, what now?</h2><div id="conclusion"></div></section>
+<section class="card letter"><h2>💌 A note from Fahim</h2>
+<p>Hey! I made this little thing because we’re all in the same sleigh, staring at the same finals.</p>
+<p>Whatever the numbers say, they’re only the midterms. You’ve still got the biggest chapter left to write. Study a bit, sleep a bit, and text a friend when a topic refuses to make sense.</p>
+<p>Made with ❤️ for our class. Merry Christmas (a little late)! 🎄<br><b>Fahim Afnan</b></p></section>
+<button type="button" class="again">Back to the tree 🎄</button>
+</div>
+</main>
+<footer>
+<p>This analyzer uses the known 90-mark assessment structure (30 midterm + 60 semester final). The additional 10 teacher-assessed marks are excluded because their awarding criteria are not confirmed.</p>
+<p style="margin-top:8px">A 0 may mean absent or not recorded. Targets are benchmarks, not predictions or official grades.</p>
+</footer>
+</div>
+
+<script>
+const API='https://api.npoint.io/217c0ecc4731630f0cfe';
+const CODES=['1202','1203','1204','1205'];
+const $=id=>document.getElementById(id);
+let cache=null,latest=0;
+
+function load(){
+  if(!cache){
+    cache=fetch(API).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d))throw Error();return d});
+    cache.catch(()=>cache=null);
+  }
+  return cache;
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function go(stage,focus){
+  document.body.dataset.stage=stage;
+  for(const [id,name] of [['welcome','welcome'],['gift','gift'],['result','dash']])$(id).hidden=name!==stage;
+  window.scrollTo(0,0);
+  if(focus)$(focus).focus({preventScroll:true});
+}
+$('open').onclick=()=>{
+  $('open').disabled=true;$('box').classList.add('open');
+  setTimeout(()=>go('dash','name'),still.matches?0:1100);
+};
+document.querySelectorAll('.again').forEach(b=>b.onclick=()=>{latest++;$('roll').value='';say('Enter your roll to find your present.');go('welcome','roll')});
+for(let i=0;i<13;i++)document.querySelector('.lights').append(document.createElement('i'));
+for(let i=0;i<16;i++){const f=document.createElement('i');f.textContent='❄';f.style.left=i*6.3+'%';f.style.animationDelay=-(i*7%11)+'s';document.querySelector('.snow').append(f)}
+document.querySelectorAll('.peek').forEach(a=>a.onclick=e=>{
+  e.preventDefault();
+  const target=document.querySelector(a.getAttribute('href'));
+  target.tabIndex=-1;target.focus({preventScroll:true});
+  target.scrollIntoView({behavior:still.matches?'auto':'smooth'});
+});
+function say(text,error){$('status').textContent=text;$('status').className=error?'error':''}
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const roll=$('roll').value.trim(),run=++latest;
+  if(!/^\d+$/.test(roll))return say('Enter your class roll using numbers only.',true);
+  say('Checking under the tree… 🎄');$('go').disabled=true;
+  try{
+    const data=await load();
+    if(run!==latest)return;
+    const s=data.find(x=>x&&String(x.class_roll).trim()===roll);
+    if(!s)return say('Hmm, no present with that roll under the tree. Check the number and try again?',true);
+    const courses=CODES.map(code=>{
+      const [a,b]=[1,2].map(n=>{const v=s['mid'+n+'_'+code],x=Number(v);return v===null||v===''||typeof v==='boolean'||!(x>=0&&x<=15)?NaN:x});
+      return{code,a,b,total:a+b};
+    });
+    if(courses.some(c=>Number.isNaN(c.total)))return say('Your record has a missing or invalid mark, so it cannot be analysed. Please contact your department.',true);
+    say('');render(s,courses);
+    const who=$('name').textContent;
+    $('hey').textContent='Hey, '+who+'! 🎄';$('tagName').textContent=who;
+    $('box').classList.remove('open');$('open').disabled=false;
+    go('gift','hey');
+  }catch(err){say('Could not load the marks. Check your internet connection and try again.',true)}
+  finally{$('go').disabled=false}
+});
+
+const num=x=>String(+x.toFixed(2));
+const pct=(x,max)=>x/max*100;
+const show=x=>num(x)+'%';
+const stat=(label,value,cls='')=>`<div class="card stat"><span>${label}</span><b class="big ${cls}">${value}</b></div>`;
+const trend=(a,b)=>b>a?['up','↑ Improved']:b<a?['down','↓ Declined']:['same','– Unchanged'];
+const bar=p=>`<div class="bar"><div style="width:${p}%"></div></div>`;
+
+function chart(max,series){
+  const ticks=[4,3,2,1,0].map(i=>`<span>${max*i/4}</span>`).join('');
+  const groups=CODES.map((code,i)=>`<div class="group">${series.map(v=>`<div class="col" style="height:${pct(v[i],max)}%"><i>${+v[i].toFixed(1)}</i></div>`).join('')}<small>${code}</small></div>`).join('');
+  return `<div class="chart"><div class="axis">${ticks}</div><div class="plot">${groups}</div></div>`;
+}
+
+function render(s,courses){
+  const m1=courses.reduce((t,c)=>t+c.a,0),m2=courses.reduce((t,c)=>t+c.b,0),total=m1+m2;
+  const overall=pct(total,120),p1=pct(m1,60),p2=pct(m2,60),expected=total*2;
+  $('name').textContent=typeof s.name==='string'&&s.name.trim()?s.name:'Name not available';
+  $('rollOut').textContent='Class roll '+s.class_roll;
+  $('stats').innerHTML=stat('Both midterms',num(total)+' / 120')+stat('Overall midterm',show(overall))+stat('Midterm 1 average',show(p1))+stat('Midterm 2 average',show(p2));
+  $('compare').innerHTML=chart(100,[courses.map(c=>pct(c.a,15)),courses.map(c=>pct(c.b,15))]);
+
+  const up=courses.filter(c=>c.b>c.a).length,down=courses.filter(c=>c.b<c.a).length;
+  $('counts').innerHTML=stat('↑ Improved',up,'up')+stat('↓ Declined',down,'down')+stat('– Unchanged',4-up-down,'same')+stat('Midterm 1 average',show(p1))+stat('Midterm 2 average',show(p2));
+  const change=p2>p1?`rose by ${num(p2-p1)} percentage points`:p2<p1?`fell by ${num(p1-p2)} percentage points`:'stayed the same';
+  const weak=courses.reduce((w,c)=>c.total<w.total?c:w);
+  $('explain').textContent=`Your average ${change} from Midterm 1 to Midterm 2. Your lowest combined score is in ${weak.code} (${show(pct(weak.total,30))}), so it is a good place to start revising.`;
+
+  $('courses').innerHTML=courses.map(c=>{
+    const [cls,text]=trend(c.a,c.b),d=pct(c.b-c.a,15);
+    return `<article class="card"><h3>Course ${c.code}</h3><b class="${cls}">${text}${d?' ('+(d>0?'+':'')+num(d)+' points)':''}</b>
+    ${[c.a,c.b].map((x,i)=>`<div class="row"><span>Midterm ${i+1}: ${num(x)} / 15</span><span>${show(pct(x,15))}</span></div>${bar(pct(x,15))}`).join('')}
+    <div class="row"><b>Combined</b><b>${num(c.total)} / 30</b></div></article>`;
+  }).join('');
+
+  $('expected').textContent=num(expected)+' / 240';
+  $('basis').textContent=`Based on your combined midterm percentage of ${show(overall)}`;
+  $('expChart').innerHTML=chart(60,[courses.map(c=>c.total*2)]);
+  $('table').innerHTML=courses.map(c=>`<tr><td>${c.code}</td><td>${show(pct(c.total,30))}</td><td>${num(c.total*2)}</td></tr>`).join('');
+
+  $('inputs').innerHTML=CODES.map(c=>`<div><label for="f${c}">Course ${c}</label><input id="f${c}" type="number" min="0" max="60" step="any" inputmode="decimal" placeholder="0–60"></div>`).join('');
+  const inputs=[...$('inputs').querySelectorAll('input')];
+  const low=courses.reduce((a,c)=>c.total<a.total?c:a).total,high=courses.reduce((a,c)=>c.total>a.total?c:a).total;
+  const names=list=>list.map(c=>c.code).join(' and ');
+  const focus=courses.filter(c=>c.total===low),best=courses.filter(c=>c.total===high),slipped=courses.filter(c=>c.b<c.a);
+  const lines=[
+    ['Overall: ',`${show(overall)} across both midterms. `+(overall>=80?'Brilliant work. Keep that glow going into the final!':overall>=65?'Not bad at all! A steady push could make this even better.':overall>=50?'You’ve got a base to build on. Your final exam is your next big opportunity.':'This round was a tough one, but the final is worth twice as much as both midterms. There’s plenty of room to climb.')],
+    ['Focus first: ',low===high?'Your four courses are level, so share your time evenly.':`${names(focus)} (${num(low)} / 30). Give ${focus.length>1?'these':'this one'} the first study slot.`],
+    ['Keep warm: ',low===high?'Revise a little of each every week.':`${names(best)} (${num(high)} / 30) ${best.length>1?'are your strongest':'is your strongest'}. Don’t let it gather snow.`],
+    ['Watch: ',slipped.length?`${names(slipped)} dipped in Midterm 2. Go back over those topics and see what tripped you up.`:'No course dropped from Midterm 1 to Midterm 2. Nice!'],
+    ['Your goal: ',`aim for at least ${num(expected)} / 240 in the final to hold your current level. Anything above is a bonus present.`]
+  ];
+  if(courses.some(c=>c.a===0||c.b===0))lines.push(['One check: ','you have a 0 on record. If you sat that exam, ask your department about it.']);
+  $('conclusion').replaceChildren(...lines.map(([head,text])=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=head;p.append(b,text);return p}));
+  function simulate(){
+    let bad=false;
+    const values=inputs.map(el=>{
+      const x=Number(el.value),invalid=el.validity.badInput||(el.value!==''&&!(x>=0&&x<=60));
+      el.setAttribute('aria-invalid',invalid);bad=bad||invalid;
+      return el.value===''?null:x;
+    });
+    if(bad){$('sim').innerHTML='<p class="error">Each mark must be a number from 0 to 60.</p>';return}
+    if(values.includes(null)){$('sim').innerHTML='<p class="cap">Your projection appears once all four marks are in.</p>';return}
+    const final=values.reduce((a,b)=>a+b,0),diff=+(final-expected).toFixed(2);
+    const [cls,msg]=diff>=1?['up','Your projected performance is above your midterm benchmark.']:diff<=-1?['down','Your projected performance is below your midterm benchmark.']:['same','You’re maintaining your current performance.'];
+    $('sim').innerHTML=`<div class="grid">${stat('Your final marks',num(final)+' / 240')}${stat('Expected',num(expected)+' / 240')}${stat('Difference',(diff>0?'+':'')+diff,cls)}${stat('Midterms + final',num(total+final)+' / 360')}${stat('Projected percentage',show(pct(total+final,360)))}</div><p class="${cls}" style="margin-top:12px"><b>${msg}</b></p><p class="cap">A difference of less than 1 mark counts as maintained.</p>`;
+  }
+  inputs.forEach(el=>el.addEventListener('input',simulate));
+  simulate();
+}
+</script>
+</body>
+</html>
